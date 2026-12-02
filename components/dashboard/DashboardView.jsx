@@ -22,13 +22,13 @@ import { C } from "@/theme/colors";
 
 // كل حالة: [الأيقونة، لون الأيقونة، خلفيتها الفاتحة] (نفس ألوان تاجات الحالة)
 const CARDS = [
-  ["active", <CheckCircleOutlined />, C.success, C.successSoft],
-  ["expiring", <ClockCircleOutlined />, C.yellow, C.yellowSoft],
-  ["grace", <HourglassOutlined />, C.orange, C.orangeSoft],
-  ["readonly", <EyeOutlined />, C.orangeDeep, C.orangeDeepSoft],
-  ["expired", <CloseCircleOutlined />, C.danger, C.dangerSoft],
-  ["suspended", <PauseCircleOutlined />, C.dangerText, C.dangerSoft],
-  ["pending", <WarningOutlined />, C.muted, C.chip],
+  ["active", <CheckCircleOutlined key="active" />, C.success, C.successSoft],
+  ["expiring", <ClockCircleOutlined key="expiring" />, C.yellow, C.yellowSoft],
+  ["grace", <HourglassOutlined key="grace" />, C.orange, C.orangeSoft],
+  ["readonly", <EyeOutlined key="readonly" />, C.orangeDeep, C.orangeDeepSoft],
+  ["expired", <CloseCircleOutlined key="expired" />, C.danger, C.dangerSoft],
+  ["suspended", <PauseCircleOutlined key="suspended" />, C.dangerText, C.dangerSoft],
+  ["pending", <WarningOutlined key="pending" />, C.muted, C.chip],
 ];
 
 // كارت رقم واحد
