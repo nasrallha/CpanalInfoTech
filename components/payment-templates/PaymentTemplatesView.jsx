@@ -168,6 +168,7 @@ export default function PaymentTemplatesView({ templates, companies }) {
       >
         <Form
           form={crud.form}
+          clearOnDestroy
           key={crud.formKey}
           preserve={false}
           initialValues={crud.initialValues}

@@ -12,7 +12,10 @@ import { showActionError } from "@/components/common/actionError";
 //   crud.openNew(initial) / crud.openEdit(row) / crud.submit / crud.remove(row)
 // الاستخدام في الشاشة:
 //   <Modal open={crud.open} destroyOnHidden ...>
-//     <Form form={crud.form} key={crud.formKey} preserve={false} initialValues={crud.initialValues}>
+//     <Form form={crud.form} clearOnDestroy key={crud.formKey} preserve={false} initialValues={crud.initialValues}>
+// - clearOnDestroy (لازم): لما النافذة تتقفل الفورم بيتمسح بالكامل؛ من غيره قيم الصف
+//   اللي اتعدل قبل كده بتفضل في الفورم وبتغلب على قيم الصف التاني (يفتح ببياناته
+//   ويحفظ اسمه على الصف الجديد) لحد ما الصفحة تتعمل تحديث
 // - preserve={false}: لما النافذة تتقفل الفورم بيتمسح، فالإضافة الجاية تفتح فاضية
 //   (من غيرها الـ form بيفتكر آخر قيم اتكتبت وتظهر تاني)
 // - القيم بتتحط في initialValues (مش بـ form.setFieldsValue) والفورم بيتعمل

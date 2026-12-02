@@ -146,6 +146,7 @@ export default function PlansView({ plans, features = [] }) {
       >
         <Form
           form={crud.form}
+          clearOnDestroy
           key={crud.formKey}
           preserve={false}
           initialValues={crud.initialValues}

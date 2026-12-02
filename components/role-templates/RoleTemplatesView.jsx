@@ -159,6 +159,7 @@ export default function RoleTemplatesView({ templates, meta, companies }) {
       >
         <Form
           form={crud.form}
+          clearOnDestroy
           key={crud.formKey}
           preserve={false}
           initialValues={crud.initialValues}
