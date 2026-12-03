@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Alert, Button, Divider, Radio, Space } from "antd";
-import { SaveOutlined } from "@ant-design/icons";
+import { Alert, Button, Divider, Radio, Space, Switch, Tooltip } from "antd";
+import { QuestionCircleOutlined, SaveOutlined } from "@ant-design/icons";
 import { useTranslations } from "next-intl";
 import { showActionError } from "@/components/common/actionError";
 import { message } from "@/components/common/feedback";
@@ -21,10 +21,12 @@ export default function CompanyLocks({ c, meta, globalLocks = [], canEdit }) {
   const [mode, setMode] = useState(own ? "custom" : "global");
   const [value, setValue] = useState(own ?? globalLocks);
   const [saving, setSaving] = useState(false);
+  // شاشة الأدوار عند مدير النظام (الشركة الجديدة من غيرها)
+  const [allowRoles, setAllowRoles] = useState(Boolean(c.allowRoles));
 
   const save = async () => {
     setSaving(true);
-    const res = await companyLocksAction({ id: c.id, mode, permissions: value });
+    const res = await companyLocksAction({ id: c.id, mode, permissions: value, allowRoles });
     setSaving(false);
     if (!res.success) return showActionError(res, tAlerts);
     message.success(t("LocksSaved"));
@@ -36,6 +38,14 @@ export default function CompanyLocks({ c, meta, globalLocks = [], canEdit }) {
     <>
       <Divider titlePlacement="start">{t("Locks")}</Divider>
       <Alert type="info" showIcon className="mb-3" title={t("LocksHint")} />
+      <Space className="mb-3">
+        <Switch checked={allowRoles} disabled={!canEdit} onChange={setAllowRoles} />
+        <span>{t("AllowRoles")}</span>
+        <Tooltip title={t("AllowRolesHint")}>
+          <QuestionCircleOutlined />
+        </Tooltip>
+      </Space>
+      <br />
       <Space wrap className="mb-3">
         <Radio.Group
           value={mode}

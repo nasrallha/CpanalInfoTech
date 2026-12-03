@@ -1,5 +1,5 @@
 import "server-only";
-import { cleanLocks, globalClientLocks } from "@/lib/client-locks";
+import { cleanLocks, globalClientLocks, rolesPermissions } from "@/lib/client-locks";
 import { prisma } from "@/lib/prisma";
 import { AppError } from "@/lib/errors";
 import { newCompanyCode } from "@/lib/company-code";
@@ -108,6 +108,7 @@ export async function getCompany(id) {
         featureOverrides: true,
         moduleOverrides: true,
         blockedPermissions: true,
+        allowRoles: true,
         activity: {
           select: { id: true, arName: true, enName: true, modules: true },
         },
@@ -697,6 +698,7 @@ export async function syncCompany(id) {
         featureOverrides: true,
         moduleOverrides: true,
         blockedPermissions: true,
+        allowRoles: true,
         activity: { select: { modules: true, staffTitle: true, background: true } },
         maxUsers: true,
         maxBranches: true,
@@ -765,9 +767,15 @@ export async function syncCompany(id) {
     // بيانات الدعم الفني (بتظهر عند العميل)
     vendor: vendorPayload(settings),
     // صلاحيات مقفولة على الشركة (حتى مدير النظام): استثناء الشركة، وإلا العامة
-    blockedPermissions: Array.isArray(c.blockedPermissions)
-      ? c.blockedPermissions
-      : await globalClientLocks(settings),
+    // + شاشة الأدوار لو مش مفتوحة للشركة
+    blockedPermissions: [
+      ...new Set([
+        ...(Array.isArray(c.blockedPermissions)
+          ? c.blockedPermissions
+          : await globalClientLocks(settings)),
+        ...(c.allowRoles ? [] : await rolesPermissions()),
+      ]),
+    ],
   };
   const logs = c.history.map((h) => ({
     id: h.id,
@@ -862,7 +870,7 @@ export async function setCompanyFeatures(
 }
 
 // الصلاحيات المقفولة على الشركة دي: mode global ← زي القايمة العامة | custom ← قايمة خاصة
-export async function saveCompanyLocks({ id, mode, permissions }, user) {
+export async function saveCompanyLocks({ id, mode, permissions, allowRoles }, user) {
   const c = await prisma.company.findUnique({
     where: { id },
     select: { id: true },
@@ -871,11 +879,11 @@ export async function saveCompanyLocks({ id, mode, permissions }, user) {
   const list = mode === "custom" ? await cleanLocks(permissions) : null;
   await prisma.company.update({
     where: { id },
-    data: { blockedPermissions: list },
+    data: { blockedPermissions: list, allowRoles },
   });
   await audit(user, "company.locks", {
     companyId: id,
-    details: { mode, count: list?.length ?? null },
+    details: { mode, count: list?.length ?? null, allowRoles },
   });
   return { id, ...(await trySync(id)) };
 }

@@ -387,6 +387,8 @@ export const companyLocksSchema = z.object({
   id: idField,
   mode: z.enum(["global", "custom"]),
   permissions: permissionList,
+  // شاشة الأدوار عند مدير النظام
+  allowRoles: z.boolean(),
 });
 
 export const companyFeaturesSchema = z.object({

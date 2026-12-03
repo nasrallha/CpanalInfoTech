@@ -364,7 +364,9 @@
     "TrialBanner": "This is a trial company; when the client subscribes, convert it to a real company to get a customer number and move to the companies list with all its data",
     "ConvertTrial": "Convert to a real company",
     "ConvertTrialConfirm": "Convert this trial company to a real company with a new customer number?",
-    "TrialConverted": "Converted to a real company, number {serial}"
+    "TrialConverted": "Converted to a real company, number {serial}",
+    "AllowRoles": "Allow the roles screen for the system admin",
+    "AllowRolesHint": "When off, the roles screen is hidden from every user in this company, including the system admin, who can only assign role templates. New companies start with it off."
   },
   "Plans": {
     "Title": "Plans",
