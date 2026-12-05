@@ -342,6 +342,8 @@ model UnitTemplate {
   allowDecimals Boolean  @default(true)
   // أساسية: بتنزل لكل شركة جديدة مهما كان نشاطها
   isBase        Boolean  @default(false)
+  // مدة الإيجار (تأجير السيارات): hour | day | week | month - فاضي = مش وحدة إيجار
+  rentPeriod    String?  @db.VarChar(10)
   sortOrder     Int      @default(0)
   isActive      Boolean  @default(true)
   createdAt     DateTime @default(now())

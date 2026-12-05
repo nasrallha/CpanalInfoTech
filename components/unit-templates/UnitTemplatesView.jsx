@@ -57,11 +57,16 @@ export default function UnitTemplatesView({ templates, activities, companies }) 
       enName: r.enName,
       allowDecimals: r.allowDecimals,
       isBase: r.isBase,
+      rentPeriod: r.rentPeriod ?? null,
       activityIds: r.activityIds,
       sortOrder: r.sortOrder,
       isActive: r.isActive,
     }),
-    toPayload: (v) => ({ ...v, activityIds: v.isBase ? [] : (v.activityIds ?? []) }),
+    toPayload: (v) => ({
+      ...v,
+      rentPeriod: v.rentPeriod ?? null,
+      activityIds: v.isBase ? [] : (v.activityIds ?? []),
+    }),
   });
   const req = [
     { required: true, whitespace: true, message: tAlerts("RequiredField") },
@@ -114,7 +119,19 @@ export default function UnitTemplatesView({ templates, activities, companies }) 
         }}
         columns={[
           { title: t("SortOrder"), dataIndex: "sortOrder", width: 80 },
-          { title: t("Name"), render: (_, r) => <b>{nm(r)}</b> },
+          {
+            title: t("Name"),
+            render: (_, r) => (
+              <>
+                <b>{nm(r)}</b>
+                {r.rentPeriod && (
+                  <Tag style={{ marginInlineStart: 8 }}>
+                    {t("RentTag", { p: t(`RentPeriods.${r.rentPeriod}`) })}
+                  </Tag>
+                )}
+              </>
+            ),
+          },
           {
             title: t("AllowDecimals"),
             dataIndex: "allowDecimals",
@@ -227,6 +244,22 @@ export default function UnitTemplatesView({ templates, activities, companies }) 
                 valuePropName="checked"
               >
                 <Switch />
+              </Form.Item>
+            </Col>
+            <Col xs={24} sm={12}>
+              <Form.Item
+                name="rentPeriod"
+                label={t("RentPeriod")}
+                tooltip={t("RentPeriodHint")}
+              >
+                <Select
+                  allowClear
+                  placeholder={t("RentPeriodNone")}
+                  options={["hour", "day", "week", "month"].map((v) => ({
+                    value: v,
+                    label: t(`RentPeriods.${v}`),
+                  }))}
+                />
               </Form.Item>
             </Col>
             <Form.Item noStyle shouldUpdate={(a, b) => a.isBase !== b.isBase}>

@@ -348,6 +348,7 @@ const unitTemplateFields = {
   enName: requiredText(100),
   allowDecimals: z.boolean().default(true),
   isBase: z.boolean().default(false),
+  rentPeriod: z.enum(["hour", "day", "week", "month"]).nullish(),
   activityIds: z.array(idField).max(500).default([]),
   sortOrder: z.number().int().min(0).max(999).default(0),
   isActive: z.boolean().default(true),

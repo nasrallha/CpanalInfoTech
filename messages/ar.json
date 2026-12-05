@@ -843,7 +843,17 @@
     "AddFailed": "فشلت الإضافة في {n} شركة",
     "Code": "الكود",
     "Company": "الشركة",
-    "Activity": "النشاط"
+    "Activity": "النشاط",
+    "RentPeriod": "مدة الإيجار",
+    "RentPeriodHint": "لتأجير السيارات: الوحدة التي تُحسب بها مدة الإيجار (ساعة أو يوم أو أسبوع أو شهر)",
+    "RentPeriodNone": "ليست وحدة إيجار",
+    "RentTag": "إيجار: {p}",
+    "RentPeriods": {
+      "hour": "ساعة",
+      "day": "يوم",
+      "week": "أسبوع",
+      "month": "شهر"
+    }
   },
   "SalesChannels": {
     "Title": "تطبيقات التوصيل",

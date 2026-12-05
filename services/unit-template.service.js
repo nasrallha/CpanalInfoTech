@@ -38,6 +38,7 @@ async function validActivityIds(ids) {
 }
 
 export async function createUnitTemplate({ activityIds, ...data }, user) {
+  data.rentPeriod = data.rentPeriod ?? null;
   const acts = await validActivityIds(activityIds);
   let t;
   try {
@@ -56,6 +57,7 @@ export async function createUnitTemplate({ activityIds, ...data }, user) {
 }
 
 export async function updateUnitTemplate({ id, activityIds, ...data }, user) {
+  data.rentPeriod = data.rentPeriod ?? null;
   const acts = await validActivityIds(activityIds);
   try {
     await prisma.$transaction([
@@ -88,6 +90,7 @@ const toUnit = (t) => ({
   arName: t.arName,
   enName: t.enName,
   allowDecimals: t.allowDecimals,
+  rentPeriod: t.rentPeriod ?? null,
 });
 
 // ------------------------------------------------------------

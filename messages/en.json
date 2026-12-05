@@ -843,7 +843,17 @@
     "AddFailed": "Adding failed for {n} companies",
     "Code": "Code",
     "Company": "Company",
-    "Activity": "Activity"
+    "Activity": "Activity",
+    "RentPeriod": "Rental period",
+    "RentPeriodHint": "For car rental: the period this unit stands for (hour, day, week or month)",
+    "RentPeriodNone": "Not a rental unit",
+    "RentTag": "Rental: {p}",
+    "RentPeriods": {
+      "hour": "Hour",
+      "day": "Day",
+      "week": "Week",
+      "month": "Month"
+    }
   },
   "SalesChannels": {
     "Title": "Delivery apps",
