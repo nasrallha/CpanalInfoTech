@@ -16,7 +16,7 @@ import { CrownOutlined, PlusOutlined } from "@ant-design/icons";
 import { useLocale, useTranslations } from "next-intl";
 import PageHeader from "@/components/common/PageHeader";
 import RowActions from "@/components/common/RowActions";
-import { useCrud } from "@/components/common/useCrud";
+import { CrudFormInit, useCrud } from "@/components/common/useCrud";
 import { useAuth } from "@/components/common/AuthProvider";
 import {
   createStaffAction,
@@ -137,6 +137,7 @@ export default function StaffView({ staff, roles }) {
           autoComplete="off"
           className="cp-compact-form"
         >
+          <CrudFormInit />
           <Form.Item name="id" hidden>
             <Input />
           </Form.Item>

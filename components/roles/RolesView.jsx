@@ -17,7 +17,7 @@ import { PlusOutlined } from "@ant-design/icons";
 import { useLocale, useTranslations } from "next-intl";
 import PageHeader from "@/components/common/PageHeader";
 import RowActions from "@/components/common/RowActions";
-import { useCrud } from "@/components/common/useCrud";
+import { CrudFormInit, useCrud } from "@/components/common/useCrud";
 import { PERMISSION_GROUPS } from "@/lib/permissions";
 import {
   createRoleAction,
@@ -119,6 +119,7 @@ export default function RolesView({ roles }) {
           autoComplete="off"
           className="cp-compact-form"
         >
+          <CrudFormInit />
           <Row gutter={12}>
             <Col xs={24} sm={10}>
               <Form.Item name="arName" label={t("ArName")} rules={req}>

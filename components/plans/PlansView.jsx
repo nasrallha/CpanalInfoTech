@@ -18,7 +18,7 @@ import { PlusOutlined } from "@ant-design/icons";
 import { useLocale, useTranslations } from "next-intl";
 import PageHeader from "@/components/common/PageHeader";
 import RowActions from "@/components/common/RowActions";
-import { useCrud } from "@/components/common/useCrud";
+import { CrudFormInit, useCrud } from "@/components/common/useCrud";
 import { useAuth } from "@/components/common/AuthProvider";
 import {
   createPlanAction,
@@ -154,6 +154,7 @@ export default function PlansView({ plans, features = [] }) {
           autoComplete="off"
           className="cp-compact-form"
         >
+          <CrudFormInit />
           <Row gutter={12}>
             <Col xs={24} md={12}>
               <Form.Item name="arName" label={t("ArName")} rules={req}>

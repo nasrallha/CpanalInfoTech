@@ -17,7 +17,7 @@ import { useLocale, useTranslations } from "next-intl";
 import PageHeader from "@/components/common/PageHeader";
 import RowActions from "@/components/common/RowActions";
 import ImageUploadItem from "@/components/common/ImageUploadItem";
-import { useCrud } from "@/components/common/useCrud";
+import { CrudFormInit, useCrud } from "@/components/common/useCrud";
 import { showActionError } from "@/components/common/actionError";
 import { message } from "@/components/common/feedback";
 import { imageUrl } from "@/lib/image";
@@ -169,6 +169,7 @@ export default function ActivitiesView({ activities, modules = [] }) {
           layout="vertical"
           className="cp-compact-form"
         >
+          <CrudFormInit />
           <Row gutter={12}>
             <Col xs={24} sm={12}>
               <Form.Item name="arName" label={t("ArName")} rules={req}>

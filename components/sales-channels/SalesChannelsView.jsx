@@ -22,7 +22,7 @@ import { PlusOutlined, ShopOutlined } from "@ant-design/icons";
 import { useLocale, useTranslations } from "next-intl";
 import PageHeader from "@/components/common/PageHeader";
 import RowActions from "@/components/common/RowActions";
-import { useCrud } from "@/components/common/useCrud";
+import { CrudFormInit, useCrud } from "@/components/common/useCrud";
 import { showActionError } from "@/components/common/actionError";
 import { message, modal } from "@/components/common/feedback";
 import { formatMoney, moneyInputProps } from "@/lib/money";
@@ -203,6 +203,7 @@ export default function SalesChannelsView({ channels, companies }) {
           autoComplete="off"
           className="cp-compact-form"
         >
+          <CrudFormInit />
           <Row gutter={12}>
             <Col xs={24} sm={12}>
               <Form.Item name="arName" label={t("ArName")} rules={req}>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Form } from "antd";
 import { useTranslations } from "next-intl";
 import { message } from "@/components/common/feedback";
@@ -13,6 +13,9 @@ import { showActionError } from "@/components/common/actionError";
 // الاستخدام في الشاشة:
 //   <Modal open={crud.open} destroyOnHidden ...>
 //     <Form form={crud.form} clearOnDestroy key={crud.formKey} preserve={false} initialValues={crud.initialValues}>
+//       <CrudFormInit />  ← أول حاجة جوه الفورم
+// - CrudFormInit (لازم): بعد تركيب الفورم بيرجّع قيم الصف (initialValues)؛ في وضع التطوير
+//   (StrictMode) React بيفك الفورم ويركّبه تاني، فـ clearOnDestroy بيمسح القيم والنافذة تفتح فاضية
 // - clearOnDestroy (لازم): لما النافذة تتقفل الفورم بيتمسح بالكامل؛ من غيره قيم الصف
 //   اللي اتعدل قبل كده بتفضل في الفورم وبتغلب على قيم الصف التاني (يفتح ببياناته
 //   ويحفظ اسمه على الصف الجديد) لحد ما الصفحة تتعمل تحديث
@@ -98,4 +101,13 @@ export function useCrud({
     submit,
     remove: removeRow,
   };
+}
+
+// جوه فورم useCrud: يرجّع قيم الصف بعد التركيب (شوف الشرح فوق)
+export function CrudFormInit() {
+  const form = Form.useFormInstance();
+  useEffect(() => {
+    form.resetFields();
+  }, [form]);
+  return null;
 }
