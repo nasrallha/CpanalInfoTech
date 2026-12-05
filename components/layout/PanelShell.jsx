@@ -8,6 +8,7 @@ import {
   AuditOutlined,
   CloudSyncOutlined,
   DatabaseOutlined,
+  ColumnWidthOutlined,
   CreditCardOutlined,
   CarOutlined,
   IdcardOutlined,
@@ -63,6 +64,12 @@ const LINKS = [
     key: "PaymentTemplates",
     icon: <CreditCardOutlined />,
     perm: "paymentTemplates.manage",
+  },
+  {
+    href: "/unit-templates",
+    key: "UnitTemplates",
+    icon: <ColumnWidthOutlined />,
+    perm: "unitTemplates.manage",
   },
   {
     href: "/sales-channels",

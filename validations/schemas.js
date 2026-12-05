@@ -342,6 +342,27 @@ export const updatePaymentTemplateSchema = z.object({
   id: idField,
 });
 
+// ---------- قوالب الوحدات ----------
+const unitTemplateFields = {
+  arName: requiredText(100),
+  enName: requiredText(100),
+  allowDecimals: z.boolean().default(true),
+  isBase: z.boolean().default(false),
+  activityIds: z.array(idField).max(500).default([]),
+  sortOrder: z.number().int().min(0).max(999).default(0),
+  isActive: z.boolean().default(true),
+};
+export const createUnitTemplateSchema = z.object(unitTemplateFields);
+export const updateUnitTemplateSchema = z.object({
+  ...unitTemplateFields,
+  id: idField,
+});
+// إضافة وحدات مختارة لشركات مختارة
+export const addUnitsSchema = z.object({
+  unitIds: z.array(idField).min(1, "SelectUnits").max(500),
+  ids: z.array(idField).min(1, "SelectCompanies").max(1000),
+});
+
 // ---------- النسخ الاحتياطي من اللوحة ----------
 export const backupCompaniesSchema = z.object({
   ids: z.array(idField).min(1, "SelectCompanies").max(1000),

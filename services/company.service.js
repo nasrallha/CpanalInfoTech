@@ -466,7 +466,19 @@ export async function provisionCompany(id, user, newAdminPassword = null) {
       };
       console.error("[provision] payment templates:", e?.message ?? e);
     }
-    return { ...result, ...sync, templates, paymentTemplates };
+    // الوحدات: الأساسية + وحدات النشاط بس (باقي وحدات البرنامج بتتشال)
+    let units = null;
+    try {
+      const { applyUnitTemplatesAtProvision } =
+        await import("./unit-template.service");
+      units = await applyUnitTemplatesAtProvision(id);
+    } catch (e) {
+      units = {
+        error: e instanceof AppError ? e.code : "UnitTemplatesFailed",
+      };
+      console.error("[provision] unit templates:", e?.message ?? e);
+    }
+    return { ...result, ...sync, templates, paymentTemplates, units };
   });
 }
 

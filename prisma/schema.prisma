@@ -122,6 +122,7 @@ model Activity {
   updatedAt  DateTime @updatedAt
 
   companies Company[]
+  units     UnitTemplateActivity[]
 
   @@map("activities")
 }
@@ -324,6 +325,43 @@ model PaymentMethodTemplate {
   updatedAt         DateTime @updatedAt
 
   @@map("payment_method_templates")
+}
+
+// ============================================================
+// قوالب الوحدات (حبة، كرتونة، كيلو...) ← جدول units في قاعدة الشركة
+// - شركة جديدة: بتنزل لها الوحدات الأساسية (isBase) + وحدات نشاطها بس
+//   وباقي وحدات البرنامج الأساسي بتتشال
+// - بعد كده: «إضافة لشركات» بتضيف الوحدات المختارة للشركات المختارة
+//   (الوحدة الموجودة بنفس الاسم عند الشركة متتلمسش)
+// ============================================================
+model UnitTemplate {
+  id            Int      @id @default(autoincrement())
+  arName        String   @unique @db.VarChar(100)
+  enName        String   @unique @db.VarChar(100)
+  // تقبل كسور (كيلو 0.250) ولا لأ (حبة)
+  allowDecimals Boolean  @default(true)
+  // أساسية: بتنزل لكل شركة جديدة مهما كان نشاطها
+  isBase        Boolean  @default(false)
+  sortOrder     Int      @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  activities UnitTemplateActivity[]
+
+  @@map("unit_templates")
+}
+
+// الأنشطة اللي الوحدة بتنزل لشركاتها الجديدة
+model UnitTemplateActivity {
+  unitTemplateId Int
+  activityId     Int
+  unitTemplate   UnitTemplate @relation(fields: [unitTemplateId], references: [id], onDelete: Cascade)
+  activity       Activity     @relation(fields: [activityId], references: [id], onDelete: Cascade)
+
+  @@id([unitTemplateId, activityId])
+  @@index([activityId])
+  @@map("unit_template_activities")
 }
 
 // ============================================================

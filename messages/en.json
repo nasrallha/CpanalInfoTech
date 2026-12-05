@@ -32,7 +32,8 @@
     "Backups": "Backups",
     "PaymentTemplates": "Payment templates",
     "SalesChannels": "Delivery apps",
-    "TrialCompanies": "Trial companies"
+    "TrialCompanies": "Trial companies",
+    "UnitTemplates": "Unit templates"
   },
   "Auth": {
     "Title": "Control Panel",
@@ -138,7 +139,12 @@
     "ConfirmMismatch": "Confirmation text does not match",
     "UploadFailed": "Upload failed",
     "InvalidTime": "Invalid time",
-    "NotTrial": "The company is not a trial"
+    "NotTrial": "The company is not a trial",
+    "UnitsTableMissing": "The company database has no units table. Update its tables first (database updates)",
+    "UnitTemplatesFailed": "Adding units failed: {message}",
+    "UnitNameTaken": "The company already has another unit with the same Arabic or English name",
+    "UnitTemplateNameExists": "A unit template with this name already exists",
+    "SelectUnits": "Select at least one unit"
   },
   "States": {
     "pending": "Being set up",
@@ -482,7 +488,8 @@
       "roleTemplates": "Role templates",
       "backups": "Backups",
       "paymentTemplates": "Payment templates",
-      "salesChannels": "Delivery apps"
+      "salesChannels": "Delivery apps",
+      "unitTemplates": "Unit templates"
     },
     "companies_view": "View companies",
     "companies_create": "Create company",
@@ -504,7 +511,8 @@
     "paymentTemplates_manage": "Manage and apply payment method templates",
     "salesChannels_manage": "Manage delivery apps and enable them for companies",
     "backups_restore": "Restore company databases",
-    "backups_restorePanel": "Restore panel database"
+    "backups_restorePanel": "Restore panel database",
+    "unitTemplates_manage": "Manage unit templates and add them to companies"
   },
   "Audit": {
     "Title": "Audit log",
@@ -570,7 +578,11 @@
       "backup_restore": "Company database restore",
       "backup_restorePanel": "Panel database restore",
       "backup_upload": "Backup upload",
-      "company_convertTrial": "Trial company converted to real"
+      "company_convertTrial": "Trial company converted to real",
+      "unitTemplate_create": "Add unit template",
+      "unitTemplate_update": "Edit unit template",
+      "unitTemplate_delete": "Delete unit template",
+      "unitTemplate_apply": "Add units to companies"
     }
   },
   "Settings": {
@@ -795,6 +807,43 @@
       "transfer": "Bank transfer",
       "credit": "Credit"
     }
+  },
+  "UnitTemplates": {
+    "Title": "Unit templates",
+    "Subtitle": "Units of measure created for companies (piece, carton, kilogram, meter...)",
+    "Note": "When its database is created, a new company gets only the base units and its activity's units; the other default units are removed. To add units to an existing company, select the units, click «Add to companies» and choose the companies. A unit the company already has with the same name is left unchanged, and the company can edit its units in the app.",
+    "New": "New unit",
+    "Edit": "Edit unit",
+    "Name": "Unit",
+    "ArName": "Arabic name",
+    "EnName": "English name",
+    "SortOrder": "Order",
+    "SortOrderHint": "Order in which it is added to the company (lowest first)",
+    "AllowDecimals": "Allows decimals",
+    "AllowDecimalsHint": "Allows fractional quantities such as 0.250 kg or 2.5 m",
+    "IsBase": "Base",
+    "IsBaseHint": "Added to every new company, whatever its activity",
+    "Activities": "Unit activities",
+    "ActivitiesHint": "The unit is added to every new company in these activities",
+    "NewCompanies": "New companies",
+    "BaseAll": "All companies",
+    "ManualOnly": "Manual add only",
+    "Status": "Status",
+    "StatusHint": "An inactive unit is not added to new companies",
+    "Active": "Active",
+    "Inactive": "Inactive",
+    "Yes": "Yes",
+    "AddToCompanies": "Add to companies",
+    "AddToCompaniesN": "Add ({n}) to companies",
+    "AddHint": "The selected units are added to the selected companies. A unit the company already has with the same name is left unchanged.",
+    "ChooseUnits": "Choose units",
+    "SearchCompany": "Search by code or name",
+    "AddRun": "Add ({n})",
+    "Added": "Added to {n} companies ({units} new units)",
+    "AddFailed": "Adding failed for {n} companies",
+    "Code": "Code",
+    "Company": "Company",
+    "Activity": "Activity"
   },
   "SalesChannels": {
     "Title": "Delivery apps",
