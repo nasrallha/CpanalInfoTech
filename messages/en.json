@@ -773,7 +773,7 @@
   "PaymentTemplates": {
     "Title": "Payment method templates",
     "Subtitle": "Fixed payment methods applied to companies (cash, card, transfer...)",
-    "Note": "New companies get these methods automatically when their database is created. Later changes apply only when you click “Apply to companies” and choose companies. These methods are locked for the company; it can only enable or disable them. The status here is the initial status when the method is first added to a company and doesn't change it afterwards.",
+    "Note": "New companies get these methods automatically when their database is created. Later changes apply only when you click “Apply to companies” and choose companies. These methods are locked for the company; it can only enable or disable them. When applied, the status here (active or inactive) is copied to the company, and a method deleted here is deactivated at the company.",
     "New": "New method",
     "Edit": "Edit payment method",
     "Name": "Payment method",
