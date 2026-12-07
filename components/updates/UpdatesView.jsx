@@ -53,8 +53,8 @@ export default function UpdatesView({ migrations, companies, missing }) {
   const [selected, setSelected] = useState([]);
   const [running, setRunning] = useState(false);
   const [results, setResults] = useState(null);
-  // الشركات: الحقيقية / التجريبية (جرّب التحديث على التجريبي الأول) / الكل
-  const [kind, setKind] = useState("real");
+  // الشركات: الكل (افتراضي: الحقيقية والتجريبية مع بعض) / الحقيقية / التجريبية
+  const [kind, setKind] = useState("all");
 
   // التحديثات اللي هتتطبق على كل شركة لحد التحديث المختار
   const targetIdx = migrations.indexOf(upTo);
@@ -111,9 +111,9 @@ export default function UpdatesView({ migrations, companies, missing }) {
               setSelected([]);
             }}
             options={[
+              { value: "all", label: t("KindAll") },
               { value: "real", label: t("KindReal") },
               { value: "trial", label: t("KindTrial") },
-              { value: "all", label: t("KindAll") },
             ]}
           />
           <span>{t("UpTo")}:</span>
