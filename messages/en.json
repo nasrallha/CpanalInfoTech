@@ -59,6 +59,15 @@
     "UsernamePlaceholder": "Enter your username"
   },
   "Alerts": {
+    "PhoneInvalid": "Invalid phone number (e.g. 05XXXXXXXX or +966XXXXXXXXX)",
+    "TaxNoInvalid": "The VAT number is 15 digits starting and ending with 3",
+    "IdTypeRequired": "Choose the ID type",
+    "IdNumberRequired": "Enter the ID number",
+    "IdNumberInvalid_CRN": "The commercial registration is 10 digits",
+    "IdNumberInvalid_700": "The unified number is 10 digits starting with 7",
+    "IdNumberInvalid_NAT": "The national ID is 10 digits starting with 1",
+    "IdNumberInvalid_IQA": "The iqama number is 10 digits starting with 2",
+    "IdNumberInvalid_OTH": "Letters, digits and dashes only (up to 30)",
     "SelectFiles": "Select at least one file",
     "RequiredField": "This field is required",
     "TextTooLong": "Text is too long",

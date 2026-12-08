@@ -10,6 +10,7 @@ import {
 } from "./common";
 import { ALL_PERMISSIONS } from "@/lib/permissions";
 import { DB_NAME_RE } from "@/lib/company-code";
+import { TAX_NO_RE, cleanPhone, isValidIdNumber, isValidPhone } from "@/lib/company-rules";
 
 // ---------- الدخول والإعداد الأول ----------
 export const loginSchema = z.object({
@@ -119,15 +120,23 @@ const optionalDigits = (len, msg) =>
       .nullish(),
   );
 
+// اختياري بصيغة (فاضي = مش مكتوب): clean بتنضف القيمة قبل الفحص والحفظ
+const optionalFormat = (check, msg, max, clean = (v) => v.trim()) =>
+  z.preprocess(
+    (v) => (typeof v === "string" ? (clean(v) === "" ? null : clean(v)) : v),
+    z.string().max(max, "TextTooLong").refine(check, msg).nullish(),
+  );
+
 const companyInfo = {
   arName: requiredText(150),
   enName: requiredText(150),
   activityId: idField.nullish(),
   contactName: optionalText(100),
-  phone: optionalText(30),
-  email: optionalText(150),
+  phone: optionalFormat(isValidPhone, "PhoneInvalid", 30, cleanPhone),
+  email: optionalFormat((v) => z.email().safeParse(v).success, "EmailInvalid", 150),
   city: optionalText(80),
-  taxNo: optionalText(20),
+  // الرقم الضريبي: 15 رقم يبدأ وينتهي بـ 3
+  taxNo: optionalFormat((v) => TAX_NO_RE.test(v), "TaxNoInvalid", 15),
   // رقم المنشأة (اختياري)
   idType: z.enum(["CRN", "700", "NAT", "IQA", "OTH"]).nullish(),
   idNumber: optionalText(30),
@@ -139,6 +148,16 @@ const companyInfo = {
   postalCode: optionalDigits(5, "PostalCodeInvalid"),
   notes: optionalText(2000),
 };
+// رقم المنشأة ونوعه مع بعض، والرقم بصيغة نوعه
+const checkIdNumber = (d, ctx) => {
+  if (d.idNumber && !d.idType)
+    ctx.addIssue({ code: "custom", message: "IdTypeRequired", path: ["idType"] });
+  if (d.idType && !d.idNumber)
+    ctx.addIssue({ code: "custom", message: "IdNumberRequired", path: ["idNumber"] });
+  if (d.idType && d.idNumber && !isValidIdNumber(d.idType, d.idNumber))
+    ctx.addIssue({ code: "custom", message: `IdNumberInvalid_${d.idType}`, path: ["idNumber"] });
+};
+
 const limits = {
   maxUsers: optionalLimit,
   maxBranches: optionalLimit,
@@ -197,13 +216,16 @@ export const createCompanySchema = z
   .refine((d) => d.endsAt >= d.startsAt, {
     message: "EndBeforeStart",
     path: ["endsAt"],
-  });
+  })
+  .superRefine(checkIdNumber);
 
-export const updateCompanySchema = z.object({
-  ...companyInfo,
-  ...limits,
-  id: idField,
-});
+export const updateCompanySchema = z
+  .object({
+    ...companyInfo,
+    ...limits,
+    id: idField,
+  })
+  .superRefine(checkIdNumber);
 
 export const renewSchema = z.object({
   id: idField,

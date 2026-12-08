@@ -59,6 +59,15 @@
     "UsernamePlaceholder": "أدخل اسم المستخدم"
   },
   "Alerts": {
+    "PhoneInvalid": "رقم الجوال غير صحيح (مثال: 05XXXXXXXX أو +966XXXXXXXXX)",
+    "TaxNoInvalid": "الرقم الضريبي 15 رقمًا يبدأ وينتهي بالرقم 3",
+    "IdTypeRequired": "اختر نوع رقم المنشأة",
+    "IdNumberRequired": "أدخل رقم المنشأة",
+    "IdNumberInvalid_CRN": "السجل التجاري 10 أرقام",
+    "IdNumberInvalid_700": "الرقم الموحد 10 أرقام يبدأ بالرقم 7",
+    "IdNumberInvalid_NAT": "الهوية الوطنية 10 أرقام تبدأ بالرقم 1",
+    "IdNumberInvalid_IQA": "رقم الإقامة 10 أرقام يبدأ بالرقم 2",
+    "IdNumberInvalid_OTH": "الرقم يحتوي على أحرف إنجليزية وأرقام فقط (حتى 30)",
     "SelectFiles": "اختر ملفاً واحداً على الأقل",
     "RequiredField": "هذا الحقل مطلوب",
     "TextTooLong": "النص أطول من المسموح",

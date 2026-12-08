@@ -32,7 +32,7 @@ import { createCompanyAction } from "@/actions/company.actions";
 import { addMonths, today } from "@/lib/dates";
 import { planAmount } from "@/lib/plan-price";
 import { moneyInputProps } from "@/lib/money";
-import CompanyIdentityFields from "./CompanyIdentityFields";
+import CompanyIdentityFields, { useCompanyContactRules } from "./CompanyIdentityFields";
 
 // باسورد عشوائي سهل القراية (للمدير المؤقت)
 function generatePassword() {
@@ -60,6 +60,8 @@ export default function NewCompanyForm({
   const t = useTranslations("Companies");
   const tAlerts = useTranslations("Alerts");
   const locale = useLocale();
+  // الجوال والبريد والرقم الضريبي: نفس فحص السيرفر
+  const rules = useCompanyContactRules();
   const router = useRouter();
   const [form] = Form.useForm();
   const [saving, setSaving] = useState(false);
@@ -305,17 +307,17 @@ export default function NewCompanyForm({
                   </Form.Item>
                 </Col>
                 <Col xs={24} sm={12} lg={6}>
-                  <Form.Item name="phone" label={t("Phone")}>
+                  <Form.Item name="phone" rules={rules.phone} label={t("Phone")}>
                     <Input dir="ltr" />
                   </Form.Item>
                 </Col>
                 <Col xs={24} sm={12} lg={6}>
-                  <Form.Item name="email" label={t("Email")}>
+                  <Form.Item name="email" rules={rules.email} label={t("Email")}>
                     <Input dir="ltr" />
                   </Form.Item>
                 </Col>
                 <Col xs={24} sm={12} lg={6}>
-                  <Form.Item name="taxNo" label={t("TaxNo")}>
+                  <Form.Item name="taxNo" rules={rules.taxNo} label={t("TaxNo")}>
                     <Input dir="ltr" />
                   </Form.Item>
                 </Col>
