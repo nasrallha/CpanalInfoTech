@@ -116,6 +116,7 @@ export async function getCompany(id) {
         maxBranches: true,
         maxInvoicesMonth: true,
         maxProducts: true,
+        branchFee: true,
         updatedAt: true,
         createdBy: { select: { arName: true, enName: true } },
         plan: {
@@ -154,6 +155,7 @@ export async function getCompany(id) {
     ...withState(rest, settings),
     // الباسورد نفسه مبيطلعش للمتصفح، بس هل متسجل ولا لأ
     hasAdminPassword: Boolean(adminPasswordEnc),
+    branchFee: c.branchFee == null ? null : Number(c.branchFee),
     history: c.history.map((h) => ({
       ...h,
       startsAt: dayOf(h.startsAt),
@@ -307,6 +309,7 @@ export async function createCompany(data, user) {
           maxBranches: data.maxBranches,
           maxInvoicesMonth: data.maxInvoicesMonth,
           maxProducts: data.maxProducts,
+          branchFee: data.branchFee ?? null,
           // التجريبية: من غير سماح ولا قراءة فقط ← بتتقفل أول ما المدة تخلص
           graceDays: isTrial ? 0 : data.graceDays,
           readonlyDays: isTrial ? 0 : data.readonlyDays,

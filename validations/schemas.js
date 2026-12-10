@@ -159,6 +159,8 @@ const checkIdNumber = (d, ctx) => {
 };
 
 const limits = {
+  // الاشتراك السنوي لكل فرع (فاضي = غير محدد)
+  branchFee: z.number().min(0, "MustBePositive").max(10_000_000).nullish(),
   maxUsers: optionalLimit,
   maxBranches: optionalLimit,
   maxInvoicesMonth: optionalLimit,

@@ -173,6 +173,11 @@
     "NothingToDo": "Nothing needs attention 👌"
   },
   "Companies": {
+    "ContactPhone": "Contact mobile",
+    "ContactPhoneHint": "For contacting the client only; it does not appear on invoices. The invoice phone is set in the company or branch data inside the program.",
+    "BranchFee": "Yearly fee per branch",
+    "BranchFeeHint": "Yearly subscription amount for one branch, for follow-up and collection.",
+    "NotSet": "Not set",
     "Locks": "Locked permissions for this company",
     "LocksHint": "Locked permissions don't work for any user in this company, including the system admin. Use the general list from the panel settings, or a list just for this company",
     "LocksGlobal": "Same as the general list ({n} permissions)",

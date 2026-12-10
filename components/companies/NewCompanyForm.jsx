@@ -307,7 +307,12 @@ export default function NewCompanyForm({
                   </Form.Item>
                 </Col>
                 <Col xs={24} sm={12} lg={6}>
-                  <Form.Item name="phone" rules={rules.phone} label={t("Phone")}>
+                  <Form.Item
+                    name="phone"
+                    rules={rules.phone}
+                    label={t("ContactPhone")}
+                    tooltip={t("ContactPhoneHint")}
+                  >
                     <Input dir="ltr" />
                   </Form.Item>
                 </Col>
@@ -427,6 +432,12 @@ export default function NewCompanyForm({
                     </Form.Item>
                   </Col>
                 ))}
+                <Col xs={12} sm={8}>
+                  {/* الاشتراك السنوي لكل فرع (للمتابعة) */}
+                  <Form.Item name="branchFee" label={t("BranchFee")} tooltip={t("BranchFeeHint")}>
+                    <InputNumber {...moneyInputProps} precision={2} placeholder={t("NotSet")} />
+                  </Form.Item>
+                </Col>
               </Row>
             </Card>
 

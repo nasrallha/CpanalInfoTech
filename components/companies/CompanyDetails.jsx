@@ -135,6 +135,9 @@ export default function CompanyDetails({
         {c.suspendReason && <span className="muted"> — {c.suspendReason}</span>}
       </Descriptions.Item>
       <Descriptions.Item label={t("Plan")}>{nm(c.plan)}</Descriptions.Item>
+      <Descriptions.Item label={t("BranchFee")}>
+        {c.branchFee != null ? formatMoney(c.branchFee) : "—"}
+      </Descriptions.Item>
       <Descriptions.Item label={t("StartsAt")}>
         <bdi>{c.startsAt}</bdi>
       </Descriptions.Item>
@@ -246,7 +249,7 @@ export default function CompanyDetails({
       <Descriptions.Item label={t("ContactName")}>
         {c.contactName ?? "—"}
       </Descriptions.Item>
-      <Descriptions.Item label={t("Phone")}>
+      <Descriptions.Item label={t("ContactPhone")}>
         <bdi>{c.phone ?? "—"}</bdi>
       </Descriptions.Item>
       <Descriptions.Item label={t("Email")}>
@@ -737,6 +740,7 @@ function EditTab({ c, activities, t, tAlerts, nm }) {
         maxProducts: c.maxProducts,
         graceDays: c.graceDays,
         readonlyDays: c.readonlyDays,
+        branchFee: c.branchFee,
       }}
       onFinish={async (v) => {
         setSaving(true);
@@ -773,7 +777,12 @@ function EditTab({ c, activities, t, tAlerts, nm }) {
           </Form.Item>
         </Col>
         <Col xs={24} sm={12} lg={6}>
-          <Form.Item name="phone" rules={rules.phone} label={t("Phone")}>
+          <Form.Item
+            name="phone"
+            rules={rules.phone}
+            label={t("ContactPhone")}
+            tooltip={t("ContactPhoneHint")}
+          >
             <Input dir="ltr" />
           </Form.Item>
         </Col>
@@ -807,6 +816,12 @@ function EditTab({ c, activities, t, tAlerts, nm }) {
             </Form.Item>
           </Col>
         ))}
+        {/* الاشتراك السنوي لكل فرع (للمتابعة) */}
+        <Col xs={12} md={8} lg={4}>
+          <Form.Item name="branchFee" label={t("BranchFee")} tooltip={t("BranchFeeHint")}>
+            <InputNumber {...moneyInputProps} precision={2} placeholder={t("NotSet")} />
+          </Form.Item>
+        </Col>
         <Col span={24}>
           <Form.Item name="notes" label={t("Notes")}>
             <Input.TextArea autoSize={{ minRows: 1, maxRows: 4 }} />

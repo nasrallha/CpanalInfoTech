@@ -149,7 +149,7 @@ model Company {
   activityId  Int?
   activity    Activity? @relation(fields: [activityId], references: [id], onDelete: SetNull)
 
-  // التواصل
+  // التواصل (جوال المسؤول للتواصل بس: مبيتكتبش في قاعدة الشركة ولا بيظهر في الفاتورة)
   contactName String?   @db.VarChar(100)
   phone       String?   @db.VarChar(30)
   email       String?   @db.VarChar(150)
@@ -190,6 +190,8 @@ model Company {
   maxBranches      Int?
   maxInvoicesMonth Int?
   maxProducts      Int?
+  // الاشتراك السنوي لكل فرع (للمتابعة، null = غير محدد)
+  branchFee        Decimal? @db.Decimal(12, 2)
 
   // استثناءات المميزات للشركة دي على باقتها: { "zatca": "off", "purchases": "on" }
   // (المفتاح مش موجود = حسب الباقة)
