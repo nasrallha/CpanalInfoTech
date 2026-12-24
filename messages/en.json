@@ -78,6 +78,7 @@
     "PasswordMin": "Password must be at least 8 characters",
     "PasswordsNotMatch": "Passwords do not match",
     "InvalidCredentials": "Invalid sign-in details",
+    "LoginLocked": "Sign-in is temporarily locked after repeated wrong passwords. Try again in 15 minutes",
     "AccountDisabled": "This account is disabled",
     "AlreadySetUp": "The panel is already set up, please sign in",
     "SessionExpired": "Session expired, please sign in again",
