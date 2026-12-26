@@ -16,3 +16,12 @@ next-env.d.ts
 
 # النسخ الاحتياطي من اللوحة
 /backups
+
+# أسرار وملفات تشغيل حساسة (متترفعش على git أبداً)
+.env*
+!.env.example
+*.pem
+*.key
+*.rar
+/backups/
+DEPLOY*.txt

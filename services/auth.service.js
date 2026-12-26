@@ -2,7 +2,7 @@ import "server-only";
 import { prisma } from "@/lib/prisma";
 import { AppError } from "@/lib/errors";
 import { DUMMY_HASH, hashPassword, verifyPassword } from "@/lib/password";
-import { createSession, deleteCurrentSession } from "@/lib/auth";
+import { clientInfo, createSession, deleteCurrentSession } from "@/lib/auth";
 import { audit } from "./audit.service";
 
 // أول تشغيل: مفيش أي موظف ← شاشة إنشاء صاحب اللوحة
@@ -27,6 +27,57 @@ export async function setupOwner(data) {
   return { id: staff.id };
 }
 
+
+// قفل محاولات الدخول: بنعتمد على سجل العمليات (AuditLog) من غير أي تغيير
+// في سكيمة قاعدة البيانات. 5 محاولات غلط للحساب، أو 20 من نفس الـ IP،
+// خلال 15 دقيقة = إيقاف مؤقت لحد ما المحاولات القديمة تخرج من النافذة.
+const LOGIN_LOCK_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_MAX_FAILED_PER_ACCOUNT = 5;
+const LOGIN_MAX_FAILED_PER_IP = 20;
+
+async function assertLoginNotLocked(staff) {
+  const since = new Date(Date.now() - LOGIN_LOCK_WINDOW_MS);
+
+  if (staff) {
+    // العدّ بيبدأ من آخر دخول ناجح، عشان المحاولات القديمة قبل الدخول
+    // الناجح ما تقفلش الحساب بعد ما صاحبه دخل فعلاً
+    const lastSuccess = await prisma.auditLog.findFirst({
+      where: { staffId: staff.id, action: "login" },
+      orderBy: { createdAt: "desc" },
+      select: { createdAt: true },
+    });
+    const from =
+      lastSuccess && lastSuccess.createdAt > since
+        ? lastSuccess.createdAt
+        : since;
+    const failedForAccount = await prisma.auditLog.count({
+      where: {
+        staffId: staff.id,
+        action: "login.failed",
+        createdAt: { gt: from },
+      },
+    });
+    if (failedForAccount >= LOGIN_MAX_FAILED_PER_ACCOUNT) {
+      throw new AppError("LoginLocked");
+    }
+  }
+
+  let ip = null;
+  try {
+    ip = (await clientInfo()).ip;
+  } catch {
+    ip = null;
+  }
+  if (ip) {
+    const failedForIp = await prisma.auditLog.count({
+      where: { ip, action: "login.failed", createdAt: { gte: since } },
+    });
+    if (failedForIp >= LOGIN_MAX_FAILED_PER_IP) {
+      throw new AppError("LoginLocked");
+    }
+  }
+}
+
 export async function login({ username, password }) {
   const staff = await prisma.staff.findUnique({
     where: { username: username.trim() },
@@ -38,10 +89,14 @@ export async function login({ username, password }) {
       role: { select: { isActive: true } },
     },
   });
+  // القفل قبل التحقق من كلمة المرور، عشان المحاولة الصحيحة نفسها تترفض
+  // طول فترة القفل
+  await assertLoginNotLocked(staff);
   // نفس الوقت تقريباً سواء الاسم موجود ولا لأ
   const ok = await verifyPassword(password, staff?.passwordHash ?? DUMMY_HASH);
   if (!staff || !ok) {
-    await audit(null, "login.failed", {
+    // بنربط المحاولة الفاشلة بالحساب لو موجود، عشان قفل الحساب يشتغل
+    await audit(staff ? { id: staff.id } : null, "login.failed", {
       details: { username: username.slice(0, 50) },
     });
     throw new AppError("InvalidCredentials");
