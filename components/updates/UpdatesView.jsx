@@ -43,7 +43,7 @@ function MigrationName({ name }) {
 // - تختار الشركات اللي عايز تحدّثها بس
 // - وتختار لحد أنهي تحديث (التحديثات بالترتيب، مينفعش تتخطى واحد)
 // ============================================================
-export default function UpdatesView({ migrations, companies, missing }) {
+export default function UpdatesView({ migrations, companies, missing, migrationsDir }) {
   const t = useTranslations("Updates");
   const tAlerts = useTranslations("Alerts");
   const tStatus = (s) => t(`Status_${s}`);
@@ -101,6 +101,7 @@ export default function UpdatesView({ migrations, companies, missing }) {
     <>
       <PageHeader title={t("Title")} subtitle={t("Subtitle")} />
       <Alert type="info" showIcon className="mb-4" title={t("Note")} />
+      <Alert type="info" showIcon className="mb-4" title={<span>{t("SourceDir", { n: migrations.length, latest: migrations.at(-1) ?? "—" })} <bdi className="mono">{migrationsDir}</bdi></span>} />
 
       <Card size="small" className="mb-4">
         <Space wrap align="center">

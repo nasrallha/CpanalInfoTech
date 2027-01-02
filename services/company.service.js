@@ -552,7 +552,7 @@ export async function getUpdatesOverview() {
       };
     }),
   );
-  return { migrations, companies };
+  return { migrations, companies, migrationsDir: process.env.ERP_MIGRATIONS_DIR ?? "" };
 }
 
 // ------------------------------------------------------------

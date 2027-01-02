@@ -668,7 +668,8 @@
     "Status_active": "نشطة",
     "KindReal": "الشركات",
     "KindTrial": "التجريبية",
-    "KindAll": "الكل"
+    "KindAll": "الكل",
+    "SourceDir": "مصدر التحديثات: {n} تحديث، آخرها {latest} — المسار: "
   },
   "RoleTemplates": {
     "AppliedSkipped": "تم التطبيق على {n} شركة، وبقيت {skipped} أدوار معدَّلة دون تغيير",

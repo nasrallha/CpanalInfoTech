@@ -668,7 +668,8 @@
     "Status_active": "Active",
     "KindReal": "Companies",
     "KindTrial": "Trial",
-    "KindAll": "All"
+    "KindAll": "All",
+    "SourceDir": "Migration source: {n} migrations, latest {latest} — path: "
   },
   "RoleTemplates": {
     "AppliedSkipped": "Applied to {n} companies; {skipped} customized roles were kept unchanged",
