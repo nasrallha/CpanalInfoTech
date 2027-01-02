@@ -662,6 +662,7 @@
     "StatePending": "{n} updates to apply",
     "StateUpToDate": "Up to date",
     "StateFailed": "A previous update failed",
+    "StateRepair": "Recorded as applied but missing in the database — needs repair",
     "Status_pending": "Pending",
     "Status_suspended": "Suspended",
     "Status_cancelled": "Cancelled",

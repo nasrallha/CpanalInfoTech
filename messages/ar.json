@@ -662,6 +662,7 @@
     "StatePending": "{n} تحديثات بانتظار التطبيق",
     "StateUpToDate": "محدّثة",
     "StateFailed": "فشل تحديث سابق",
+    "StateRepair": "مسجل مطبّق لكن ناقص في القاعدة — يحتاج إصلاح",
     "Status_pending": "قيد التجهيز",
     "Status_suspended": "موقوفة",
     "Status_cancelled": "ملغاة",

@@ -14,8 +14,15 @@ async function Content() {
   let data;
   try {
     data = await getUpdatesOverview();
-  } catch {
-    data = { migrations: [], companies: [], missing: true };
+  } catch (e) {
+    // ما نبلعش الخطأ: قائمة فاضية صامتة بتتقرأ «مفيش تحديثات»
+    console.error("[updates] getUpdatesOverview:", e?.message ?? e);
+    data = {
+      migrations: [],
+      companies: [],
+      missing: true,
+      error: e?.code ?? e?.message ?? "Unknown",
+    };
   }
   return <UpdatesView {...data} />;
 }

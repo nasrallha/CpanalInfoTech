@@ -522,9 +522,12 @@ export async function migrateCompany(id, user) {
 // شاشة "تحديث القواعد": كل التحديثات + حالة قاعدة كل شركة
 // ------------------------------------------------------------
 export async function getUpdatesOverview() {
-  const migrations = readMigrations().map((m) => m.name);
+  const all = readMigrations();
+  const migrations = all.map((m) => m.name);
   const rows = await prisma.company.findMany({
-    where: { provisionedAt: { not: null } },
+    // شركة شغالة (مش pending) تظهر حتى لو provisionedAt فاضي،
+    // عشان قاعدتها ما تختفيش من الشاشة وهي محتاجة تحديث
+    where: { OR: [{ provisionedAt: { not: null } }, { status: { not: "pending" } }] },
     orderBy: { serialNo: "asc" },
     select: {
       id: true,
@@ -538,15 +541,17 @@ export async function getUpdatesOverview() {
     },
   });
   const companies = await Promise.all(
-    rows.map(async ({ dbName, ...c }) => {
-      const st = await appliedMigrations(dbName);
+    rows.map(async (c) => {
+      const st = await appliedMigrations(c.dbName, all);
       if (!st.ok) return { ...c, ok: false, error: st.error };
       const done = new Set(st.applied);
+      const repair = new Set(st.repair ?? []);
       return {
         ...c,
         ok: true,
         failed: st.failed,
-        pending: migrations.filter((m) => !done.has(m)),
+        repair: [...repair],
+        pending: migrations.filter((m) => !done.has(m) || repair.has(m)),
         // آخر تحديث مطبّق (حسب الترتيب)
         last: [...migrations].reverse().find((m) => done.has(m)) ?? null,
       };

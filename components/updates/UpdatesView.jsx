@@ -43,7 +43,7 @@ function MigrationName({ name }) {
 // - تختار الشركات اللي عايز تحدّثها بس
 // - وتختار لحد أنهي تحديث (التحديثات بالترتيب، مينفعش تتخطى واحد)
 // ============================================================
-export default function UpdatesView({ migrations, companies, missing, migrationsDir }) {
+export default function UpdatesView({ migrations, companies, missing, migrationsDir, error }) {
   const t = useTranslations("Updates");
   const tAlerts = useTranslations("Alerts");
   const tStatus = (s) => t(`Status_${s}`);
@@ -93,7 +93,12 @@ export default function UpdatesView({ migrations, companies, missing, migrations
     return (
       <>
         <PageHeader title={t("Title")} />
-        <Alert type="error" showIcon title={tAlerts("MigrationsDirMissing")} />
+        <Alert
+          type="error"
+          showIcon
+          title={tAlerts("MigrationsDirMissing")}
+          description={error ? <bdi className="mono">{error}</bdi> : undefined}
+        />
       </>
     );
 
@@ -219,6 +224,11 @@ export default function UpdatesView({ migrations, companies, missing, migrations
             render: (_, r) => (
               <span>
                 {nm(r)}{" "}
+                {r.dbName && (
+                  <span className="muted mono" dir="ltr">
+                    ({r.dbName})
+                  </span>
+                )}{" "}
                 {r.status !== "active" && (
                   <Tag color={r.status === "cancelled" ? "red" : "orange"}>
                     {tStatus(r.status)}
@@ -239,6 +249,8 @@ export default function UpdatesView({ migrations, companies, missing, migrations
                 <Tag color="red">{tAlerts(r.error)}</Tag>
               ) : r.failed ? (
                 <Tag color="red">{t("StateFailed")}</Tag>
+              ) : r.repair?.length ? (
+                <Tag color="red">{t("StateRepair")}</Tag>
               ) : r.toApply.length ? (
                 <Tag color="orange">
                   {t("StatePending", { n: r.toApply.length })}
